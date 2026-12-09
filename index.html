@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Family Memory Pack — Old Family Photos Restored &amp; Colorized</title>
+  <meta name="description" content="Old family photos restored &amp; colorized. Get a free watermarked preview of 1 photo of your choice first; pay 49 USD for the full pack only after you approve it.">
+  <meta property="og:title" content="Family Memory Pack — Old Family Photos Restored &amp; Colorized">
+  <meta property="og:description" content="Old family photos restored &amp; colorized. Get a free watermarked preview of 1 photo of your choice first; pay 49 USD for the full pack only after you approve it.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%233b2516'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='%23c39a3e' font-family='Georgia,serif'%3E%E2%9D%A6%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Shared SVG definition: simulated restoration sharpen filter (used for uploaded photos) -->
+  <svg class="sr-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="fmp-sharpen" color-interpolation-filters="sRGB">
+        <feConvolveMatrix order="3" preserveAlpha="true"
+          kernelMatrix="0 -0.6 0  -0.6 3.4 -0.6  0 -0.6 0"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">❦</span>
+        Family Memory Pack
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="#demo">Demo</a>
+        <a href="#how">How it works</a>
+        <a href="#styles">Styles</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#order" class="nav-cta">Order</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <p class="eyebrow">Photo repair · Colorization · Print-ready files</p>
+        <h1>Bring your family’s faded photos back to life.</h1>
+        <p class="hero-sub">
+          We restore faded photos, add natural color, and prepare your old family photos for printing.
+          See <strong>a free watermarked preview of 1 photo of your choice</strong> first — then pay <strong>49 USD, one time</strong> (up to 5 photos + 1 print-ready enlargement file), only after you approve it.
+        </p>
+        <p class="hero-ai">AI-assisted restoration, checked by a person at Interrage.</p>
+        <p class="promise">
+          <span class="promise-icon" aria-hidden="true">✓</span>
+          Reviewed by a person at Interrage. If a face looks wrong, tell us within 14 days of delivery. If we can’t fix it to your satisfaction, we refund you.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#demo" data-scroll>Try the demo</a>
+          <a class="btn btn-ghost" href="#how">How it works</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEMO -->
+    <section id="demo" class="section demo">
+      <div class="wrap">
+        <h2>See the difference</h2>
+        <p class="section-lead">Drag the slider to compare an old black-and-white family photo with its restored version. Or try one of your own photos in the demo.</p>
+
+        <div class="demo-card">
+          <div class="compare" id="compare" style="--pos: 50%;">
+            <div class="layer layer-before" id="layer-before"></div>
+            <div class="layer layer-after" id="layer-after">
+              <div class="watermark" aria-hidden="true">
+                <span>PREVIEW · Family Memory Pack</span>
+              </div>
+            </div>
+            <span class="tag tag-before">Before</span>
+            <span class="tag tag-after" id="tag-after">After</span>
+            <div class="divider" aria-hidden="true"><span class="knob">◂ ▸</span></div>
+            <input type="range" id="compare-range" class="compare-range" min="0" max="100" value="50"
+                   aria-label="Before and after divider. Lower values show more of the restored photo.">
+          </div>
+
+          <p class="demo-sample-line"><strong>Sample:</strong> colorization of a clean scan. Damaged photos vary — the free preview shows what’s possible for yours.</p>
+
+          <div class="demo-controls">
+            <label class="btn btn-secondary upload-btn">
+              <input type="file" id="upload" accept="image/*">
+              Try your own photo
+            </label>
+            <button type="button" class="btn btn-ghost" id="reset-sample" hidden>Back to the sample photo</button>
+            <p class="upload-status" id="upload-status" role="status" aria-live="polite">Showing the sample portrait.</p>
+          </div>
+
+          <p class="demo-privacy">This demo runs entirely in your browser, and the photo you try here never leaves your device. For a real order you send us your photo (see <a href="privacy.html">Privacy</a>).</p>
+
+          <p class="demo-caption">Original photograph: the Romanov grand duchesses, c. 1916 — public domain, via Wikimedia Commons.<br>Family photos are often rougher than this clean scan.<br>1916 public-domain original; restored by us in Dec 2026 with the same process we use for orders.<br>A new AI rendering, so details and framing can differ.<br>Colors are an artistic estimate.<br>Your own photo here gets a simulated preview only (browser filters).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- REPAIR EXAMPLE -->
+    <section id="repair" class="section repair">
+      <div class="wrap">
+        <h2>Repair example</h2>
+        <div class="demo-card">
+          <div class="repair-pair">
+            <figure class="repair-fig">
+              <img src="assets/repair-before.jpg" alt="Damaged glass-plate group portrait before restoration, with peeling damage; one child at the far right is partly visible but badly damaged" loading="lazy">
+              <span class="tag tag-before">Before</span>
+            </figure>
+            <figure class="repair-fig">
+              <img src="assets/repair-after.webp" alt="The same portrait after repair and colorization; the child at the far right, partly visible but badly damaged in the original, has been removed entirely by the AI rather than rebuilt, and that area was rebuilt as background" loading="lazy">
+              <span class="tag tag-after">After</span>
+            </figure>
+          </div>
+          <p class="demo-caption">Repair example: a damaged glass-plate portrait (Indiana Historical Society digital collection, public domain), restored and colorized by us with AI in December 2026.<br>The peeling damage was repaired, but one child at the far right, who was partly visible in the original but badly damaged, was removed entirely by the AI result rather than rebuilt — the damaged area was rebuilt as background.<br>AI restoration can noticeably change facial details such as eyes and ears.<br>We always tell you honestly what can and cannot be saved.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section id="how" class="section how">
+      <div class="wrap">
+        <h2>How it works</h2>
+        <p class="section-lead">Three simple steps. No payment until you have approved the preview.</p>
+        <ol class="steps">
+          <li class="step">
+            <span class="step-num">1</span>
+            <h3>Send your photo</h3>
+            <p>Scan it or snap a clear phone picture of the print. Creased, torn or faded photos are welcome; severe damage may only be partly repairable, and we say so honestly after seeing the photo. If we judge a photo only partly repairable, we tell you before any payment — you can decline and pay nothing.</p>
+          </li>
+          <li class="step">
+            <span class="step-num">2</span>
+            <h3>Get your free watermarked preview</h3>
+            <p>We restore and colorize your photo with AI tools, then a person at Interrage checks the result. Within 3 business days you receive a free watermarked preview of 1 photo <strong>of your choice</strong>, available for 14 days, with one round of minor adjustments on request. Minor means color tone, brightness, cropping and light background tidy-up. Adding people or objects, or removing a person who is visible, is not included. If part of a photo is too damaged to recover, we may rebuild or crop that area — and we tell you before you pay. The remaining photos are restored after payment. If the 14-day window lapses, email us and we will make a fresh preview free — your order can still proceed.</p>
+          </li>
+          <li class="step">
+            <span class="step-num">3</span>
+            <h3>Approve it, then pay 49 USD</h3>
+            <p>Happy with the preview? Pay once and we deliver your files within 2 business days: up to 5 photos restored and colorized, plus 1 print-ready enlargement file (up to 8x10 in). Decline the preview and you pay nothing.</p>
+          </li>
+        </ol>
+        <p class="section-note">We email you within 1 business day to confirm we received your photo. The preview time (3 business days) starts from that confirmation. Final files arrive as a download link by email, available for 30 days.</p>
+        <p class="section-note">Delivery times may extend slightly in busy periods — we will tell you if yours does. (Japan business days — in US time zones the calendar dates may shift by about a day.)</p>
+      </div>
+    </section>
+
+    <!-- STYLES -->
+    <section id="styles" class="section styles">
+      <div class="wrap">
+        <h2>Restoration styles</h2>
+        <p class="section-lead">Pick the look that suits your photo. Reviewed by a person at Interrage. If a face looks wrong, tell us within 14 days of delivery. If we can’t fix it to your satisfaction, we refund you.</p>
+        <p class="section-note">Style cards are illustrative — the samples above show real results.</p>
+        <div class="cards">
+          <article class="card style-card">
+            <div class="style-swatch swatch-studio" aria-hidden="true"></div>
+            <h3>Classic Studio Restoration</h3>
+            <p>For formal portraits: clean, even tones and gentle color that keep the dignity of the original sitting.</p>
+          </article>
+          <article class="card style-card">
+            <div class="style-swatch swatch-wedding" aria-hidden="true"></div>
+            <h3>Wedding Photo Revival</h3>
+            <p>Brightens gowns, suits, and flowers so your family’s wedding day looks the way it felt.</p>
+          </article>
+          <article class="card style-card">
+            <div class="style-swatch swatch-farm" aria-hidden="true"></div>
+            <h3>Farmhouse and Outdoor Memories</h3>
+            <p>Warm skies, fields, and porches — natural daylight color for snapshots taken outside.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing" class="section pricing">
+      <div class="wrap">
+        <h2>Simple, honest pricing</h2>
+        <div class="price-card card">
+          <p class="price-name">Family Memory Pack</p>
+          <p class="price"><span class="price-amount">49</span> <span class="price-cur">USD</span></p>
+          <p class="price-guarantee">You approve 1 preview photo before paying. The other photos are restored after payment. If any face looks wrong, tell us within 14 days of delivery and we’ll fix it or refund you.</p>
+          <p class="price-ai">AI-assisted restoration, checked by a person at Interrage.</p>
+          <p class="price-full">49 USD — full pack (up to 5 photos + 1 print-ready enlargement file)</p>
+          <p class="price-note">Digital files only — nothing is printed or shipped.</p>
+          <p class="price-note">One-time payment, only after you approve your preview. After you approve the preview, we email you a secure Stripe payment link. 49 USD total — we add no tax or fees.</p>
+          <p class="price-note">Charged in USD by a Japan-based business; your bank may add a foreign-transaction fee.</p>
+          <ul class="price-list">
+            <li>Up to 5 photos, restored and colorized, delivered as JPEG or PNG files, about 2,000 px on the long edge (about 200 dpi for an 8x10 print)</li>
+            <li>1 print-ready enlargement file (up to 8x10 in), your favorite of the 5 photos, prepared at the largest print size (JPEG or PNG; output quality depends on the source)</li>
+            <li>Free preview first: 1 photo of your choice, watermarked, no obligation</li>
+            <li>Preview in 3 business days (the clock starts when we email you to confirm we received your photo; we confirm receipt of your photo within 1 business day); final files within 2 business days after you approve and pay, as a download link by email, available for 30 days (Japan business days — in US time zones the calendar dates may shift by about a day.)</li>
+          </ul>
+          <p class="price-note">Restored files are about 2,000 px on the long edge (about 200 dpi for an 8x10 print). The enlargement file is your favorite of the 5 photos, prepared at the largest print size. Delivered at up to 2400x3000 px. If your photo has a different shape, we fit it to the 8x10 frame without cropping anyone out.</p>
+          <p class="price-promise">Reviewed by a person at Interrage. If a face looks wrong, tell us within 14 days of delivery. If we can’t fix it to your satisfaction, we refund you.</p>
+          <p class="price-terms">See <a href="terms.html">Terms and Refunds</a>.</p>
+          <a class="btn btn-primary btn-block" href="#order">Start my order</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ORDER -->
+    <section id="order" class="section order">
+      <div class="wrap narrow">
+        <h2>Start your order</h2>
+        <p class="section-lead">Tell us about your photos and we’ll reply with next steps for your free watermarked preview of 1 photo of your choice. The full pack is 49 USD for up to 5 photos plus 1 print-ready enlargement file, payable only after you approve the preview.</p>
+
+        <form id="order-form" class="order-form card" novalidate>
+          <div class="field">
+            <label for="f-name">Your name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="f-email">Email</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="f-count">Number of photos</label>
+              <select id="f-count" name="count" required>
+                <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+              </select>
+              <span class="field-note">More than 5 photos? Email us and we will quote it.</span>
+            </div>
+            <div class="field">
+              <label for="f-style">Style</label>
+              <select id="f-style" name="style" required>
+                <option value="Classic Studio Restoration">Classic Studio Restoration</option>
+                <option value="Wedding Photo Revival">Wedding Photo Revival</option>
+                <option value="Farmhouse and Outdoor Memories">Farmhouse and Outdoor Memories</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-notes">Notes <span class="optional">(optional)</span></label>
+            <textarea id="f-notes" name="notes" rows="4" placeholder="Who is in the photo, roughly when it was taken, any colors you remember…"></textarea>
+            <span class="field-note">Photos you email us pass through your email provider and Gmail.</span>
+          </div>
+          <p class="price-fixed"><strong>49 USD — full pack (up to 5 photos + 1 print-ready enlargement file)</strong>, payable only after you approve the preview. Reviewed by a person at Interrage. If a face looks wrong, tell us within 14 days of delivery. If we can’t fix it to your satisfaction, we refund you.</p>
+          <div class="field field-check">
+            <label class="check"><input id="f-rights" name="rights" type="checkbox" required>
+              <span>I am 18 or older, and I have the right to submit the photo(s) I will send.</span></label>
+          </div>
+          <p class="form-error" id="form-error" role="alert" hidden></p>
+          <p class="form-note form-fallback">No email app? Write to us at <a href="mailto:interrage123@gmail.com">interrage123@gmail.com</a> — nothing is sent until you send that email. <button type="button" class="copy-email" id="copy-email">Copy our email address</button> <span class="copy-status" id="copy-status" role="status" aria-live="polite"></span></p>
+          <p class="form-note">Photo too large for email? After you write to us, we will send a secure upload link instead.</p>
+          <p class="form-note">This opens your email app to send your request — nothing is sent automatically, and this page does not store your details.</p>
+          <button type="submit" class="btn btn-primary btn-block">Request my free preview</button>
+          <p class="form-note form-privacy">We use your email only to reply about your order. See our <a href="privacy.html">Privacy</a> page.</p>
+        </form>
+
+        <div id="confirmation" class="confirmation card" hidden tabindex="-1">
+          <h3>Almost done — send the email</h3>
+          <p>Your email app should open with the request ready. If it does not, email us directly at <a href="mailto:interrage123@gmail.com">interrage123@gmail.com</a>. Remember to attach your photo(s).</p>
+          <button type="button" class="btn btn-ghost" id="new-order">Back to the form</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Family Memory Pack — a service of Interrage, Fukuoka, Japan.</p>
+      <p>Business days are Japan time (JST), Monday to Friday, excluding Japanese holidays.</p>
+      <p>Contact: <a href="mailto:interrage123@gmail.com">interrage123@gmail.com</a> · <a href="terms.html">Terms and Refunds</a> · <a href="privacy.html">Privacy</a></p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
