@@ -144,6 +144,11 @@
   var confirmation = document.getElementById("confirmation");
   var newOrderBtn = document.getElementById("new-order");
 
+  var requestBody = document.getElementById("request-body");
+  var retryMail = document.getElementById("retry-mail");
+  var copyStatus = document.getElementById("copy-status");
+  var requestStatus = document.getElementById("request-status");
+
   function validate() {
     var problems = [];
     var name = form.elements.name, email = form.elements.email, rights = form.elements.rights;
@@ -170,44 +175,55 @@
     }
     errorEl.hidden = true;
 
-    var body = "Name: " + form.elements.name.value.trim() + "\n" +
+    var body = "I’d like a free watermarked preview of 1 photo.\n\nName: " + form.elements.name.value.trim() + "\n" +
       "Reply to me at: " + form.elements.email.value.trim() + "\n" +
       "Number of photos: " + form.elements.count.value + "\n" +
       "Style: " + form.elements.style.value + "\n" +
       "Notes: " + (form.elements.notes.value.trim() || "-") + "\n\n" +
-      "I have the right to submit the photo(s) I will send. (Photos attached to this email.)";
+      "I am 18 or older, and I have the right to submit the photo(s) I will send.";
     var href = "mailto:" + CONTACT +
       "?subject=" + encodeURIComponent("Family Memory Pack \u2014 free preview request") +
       "&body=" + encodeURIComponent(body);
 
+    requestBody.value = body;
+    retryMail.href = href;
     form.hidden = true;
     confirmation.hidden = false;
     confirmation.focus();
     confirmation.scrollIntoView({ block: "start" });
-    window.location.href = href;
+    if (!e.submitter || e.submitter.id !== "webmail") window.location.href = href;
+  });
+
+  form.querySelectorAll('button[type="submit"]').forEach(function (button) {
+    button.disabled = false;
   });
 
   newOrderBtn.addEventListener("click", function () {
+    requestBody.value = "";
+    retryMail.href = "mailto:" + CONTACT;
+    requestStatus.textContent = copyStatus.textContent = "";
     confirmation.hidden = true;
     form.hidden = false;
     form.elements.name.focus();
   });
-  /* ---------------- Copy email fallback ---------------- */
-  (function () {
-    var btn = document.getElementById("copy-email");
-    var status = document.getElementById("copy-status");
-    if (!btn || !status) return;
-    var timer = null;
-    btn.addEventListener("click", function () {
-      var done = function () {
-        status.textContent = "Copied";
-        clearTimeout(timer);
-        timer = setTimeout(function () { status.textContent = ""; }, 2000);
-      };
-      // If the clipboard API is unavailable or fails, the address stays visible as text.
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText("interrage123@gmail.com").then(done, function () {});
-      }
-    });
-  })();
+  function copyText(value, status, fallback) {
+    function manualCopy() {
+      if (status === requestStatus) requestBody.select();
+      status.textContent = fallback;
+    }
+    if (!navigator.clipboard || !navigator.clipboard.writeText) {
+      manualCopy();
+      return;
+    }
+    navigator.clipboard.writeText(value).then(function () {
+      status.textContent = "Copied";
+    }, manualCopy);
+  }
+
+  document.getElementById("copy-email").addEventListener("click", function () {
+    copyText(CONTACT, copyStatus, "Select and copy the address above.");
+  });
+  document.getElementById("copy-request").addEventListener("click", function () {
+    copyText(requestBody.value, requestStatus, "Copy the selected message manually.");
+  });
 })();

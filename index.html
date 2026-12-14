@@ -55,8 +55,8 @@
           Reviewed by a person at Interrage. If a face looks wrong, tell us within 14 days of delivery. If we can’t fix it to your satisfaction, we refund you.
         </p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#demo" data-scroll>Try the demo</a>
-          <a class="btn btn-ghost" href="#how">How it works</a>
+          <a class="btn btn-primary" href="#order" data-scroll>Get my free preview</a>
+          <a class="btn btn-ghost" href="#demo" data-scroll>Try the demo</a>
         </div>
       </div>
     </section>
@@ -204,7 +204,7 @@
     <section id="order" class="section order">
       <div class="wrap narrow">
         <h2>Start your order</h2>
-        <p class="section-lead">Tell us about your photos and we’ll reply with next steps for your free watermarked preview of 1 photo of your choice. The full pack is 49 USD for up to 5 photos plus 1 print-ready enlargement file, payable only after you approve the preview.</p>
+        <p class="section-lead">Pick 1 photo for a free watermarked preview. You’ll attach it in your email, even if you tried it in the demo. The full pack is 49 USD for up to 5 photos plus 1 print-ready enlargement file, payable only after you approve the preview.</p>
 
         <form id="order-form" class="order-form card" novalidate>
           <div class="field">
@@ -243,16 +243,25 @@
               <span>I am 18 or older, and I have the right to submit the photo(s) I will send.</span></label>
           </div>
           <p class="form-error" id="form-error" role="alert" hidden></p>
-          <p class="form-note form-fallback">No email app? Write to us at <a href="mailto:interrage123@gmail.com">interrage123@gmail.com</a> — nothing is sent until you send that email. <button type="button" class="copy-email" id="copy-email">Copy our email address</button> <span class="copy-status" id="copy-status" role="status" aria-live="polite"></span></p>
-          <p class="form-note">Photo too large for email? After you write to us, we will send a secure upload link instead.</p>
-          <p class="form-note">This opens your email app to send your request — nothing is sent automatically, and this page does not store your details.</p>
-          <button type="submit" class="btn btn-primary btn-block">Request my free preview</button>
+          <p class="form-note">Nothing is sent automatically. Attach 1 photo in your email, then press Send. If the file is too large, ask for a secure upload link instead.</p>
+          <button type="submit" disabled class="btn btn-primary btn-block">Open my email app</button>
+          <p class="form-note form-privacy">Using webmail? <button type="submit" disabled class="copy-email" id="webmail">Show my request to copy</button></p>
+          <noscript><p>Email your request and 1 photo to interrage123@gmail.com. Include your name, photo count, style, and confirmation of age and photo rights as stated above.</p></noscript>
           <p class="form-note form-privacy">We use your email only to reply about your order. See our <a href="privacy.html">Privacy</a> page.</p>
         </form>
 
         <div id="confirmation" class="confirmation card" hidden tabindex="-1">
-          <h3>Almost done — send the email</h3>
-          <p>Your email app should open with the request ready. If it does not, email us directly at <a href="mailto:interrage123@gmail.com">interrage123@gmail.com</a>. Remember to attach your photo(s).</p>
+          <h3>Attach 1 photo and send your email</h3>
+          <p>The demo doesn’t attach your photo. If it’s too large, ask for a secure upload link instead. Nothing is sent by this page.</p>
+          <p>Use the draft below in your webmail, or <a id="retry-mail" href="mailto:interrage123@gmail.com">open your email app</a>.</p>
+          <p><strong>To:</strong> interrage123@gmail.com <button type="button" class="copy-email" id="copy-email">Copy address</button> <span class="copy-status" id="copy-status" role="status"></span></p>
+          <p><strong>Subject:</strong> Family Memory Pack — free preview request</p>
+          <div class="field">
+            <label for="request-body">Message</label>
+            <textarea id="request-body" readonly rows="6" autocomplete="off"></textarea>
+            <button type="button" class="btn btn-primary" id="copy-request">Copy message</button>
+            <span class="copy-status" id="request-status" role="status"></span>
+          </div>
           <button type="button" class="btn btn-ghost" id="new-order">Back to the form</button>
         </div>
       </div>
@@ -267,6 +276,6 @@
     </div>
   </footer>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=preview-20261214"></script>
 </body>
 </html>
